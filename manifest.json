@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "FXFlow - ImageFX Batch Generator",
+  "version": "3.6.3",
+  "description": "ImageFX에서 여러 프롬프트를 순차적으로 자동 생성합니다.",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://labs.google/*",
+    "https://aisandbox-pa.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://labs.google/fx/*/tools/image-fx*",
+        "https://labs.google/fx/tools/image-fx*",
+        "https://labs.google/fx/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://labs.google/fx/*/tools/image-fx*",
+        "https://labs.google/fx/tools/image-fx*",
+        "https://labs.google/fx/*"
+      ],
+      "js": ["injected.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "FXFlow",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}
